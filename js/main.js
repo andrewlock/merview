@@ -288,6 +288,11 @@ async function handleInlineMarkdownParam(inlineMarkdown) {
 async function handleURLParameters() {
     const urlParams = new URLSearchParams(globalThis.location.search);
 
+    // Check for zen parameter - preview pane only, no editor/toolbar
+    if (urlParams.has('zen')) {
+        document.body.classList.add('zen-mode');
+    }
+
     // Check for sample parameter - explicitly load the sample/welcome document
     if (urlParams.has('sample')) {
         await loadWelcomePage();

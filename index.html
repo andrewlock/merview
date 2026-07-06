@@ -1187,6 +1187,17 @@
             border-width: 0;
         }
 
+        /* Zen mode - preview pane only, activated via ?zen querystring param */
+        body.zen-mode .toolbar,
+        body.zen-mode .editor-panel,
+        body.zen-mode .panel-header,
+        body.zen-mode .resize-handle,
+        body.zen-mode .status,
+        body.zen-mode .lint-panel,
+        body.zen-mode .site-footer {
+            display: none;
+        }
+
         @media print {
             /* Force color printing FIRST - preserve ALL colors and backgrounds */
             *, *::before, *::after {
