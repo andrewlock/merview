@@ -186,6 +186,7 @@ export function showStatus(message, type = 'success') {
 export function setURLParameter(url) {
     try {
         const newUrl = new URL(globalThis.location.href);
+        const zenParam = newUrl.searchParams.get('zen');
         // Clear existing search params
         newUrl.search = '';
         // Manually construct search with minimal encoding
@@ -195,6 +196,9 @@ export function setURLParameter(url) {
             return encodeURIComponent(char);
         });
         newUrl.search = `?url=${minimallyEncoded}`;
+        if (zenParam !== null) {
+            newUrl.searchParams.set('zen', zenParam);
+        }
         const finalUrl = newUrl.toString();
 
         // Check URL length (Issue #207 - URL length warnings)
